@@ -1,0 +1,6 @@
+{
+  "result": [ {
+    "sys_id": "${SYS_ID}",
+    "name": "${NAME}"
+  } ]
+}

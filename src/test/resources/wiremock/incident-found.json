@@ -1,0 +1,9 @@
+{
+  "result": [ {
+    "number": "${INCIDENT}",
+    "state": "1",
+    "assignment_group": { "value": "abcd" },
+    "description": "desc",
+    "short_description": "short"
+  } ]
+}

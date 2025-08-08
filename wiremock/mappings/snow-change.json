@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/now/table/change_request",
+    "queryParameters": {
+      "number": { "matches": ".+" }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "result": [
+        {
+          "number": "CHG0001",
+          "start_date": "2025-01-01 00:00:00",
+          "end_date": "2099-01-02 00:00:00",
+          "assignment_group": { "value": "abcd1234" },
+          "state": "-2",
+          "description": "Test change",
+          "short_description": "Test"
+        }
+      ]
+    }
+  }
+}
+
+

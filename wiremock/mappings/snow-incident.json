@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/now/table/incident",
+    "queryParameters": {
+      "number": { "matches": ".+" }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "result": [
+        {
+          "number": "INC0001",
+          "assignment_group": { "value": "abcd1234" },
+          "state": "1",
+          "description": "Test incident",
+          "short_description": "Test"
+        }
+      ]
+    }
+  }
+}
+
+
