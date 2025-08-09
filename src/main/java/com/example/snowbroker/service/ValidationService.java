@@ -1,9 +1,8 @@
 package com.example.snowbroker.service;
 
+import com.example.snowbroker.client.SnowClient;
 import com.example.snowbroker.exception.SnowException;
 import com.example.snowbroker.model.*;
-import com.example.snowbroker.client.SnowClient;
-import com.example.snowbroker.config.AppProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

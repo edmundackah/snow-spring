@@ -21,7 +21,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @ExtendWith(SpringExtension.class)
 @WebMvcTest(controllers = ValidationController.class)
-class ValidationControllerUnitTest {
+class ValidationControllerTest {
 
     @Autowired
     MockMvc mockMvc;

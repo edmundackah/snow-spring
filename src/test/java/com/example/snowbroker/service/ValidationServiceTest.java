@@ -131,7 +131,8 @@ class ValidationServiceTest {
                 .build();
 
         when(snowClient.getChangeRecord("CHG1")).thenReturn(cr);
-        when(snowClient.getAssignmentGroup("abcd")).thenReturn(AssignmentGroup.builder().sysId("abcd").name("MyGroup").build());
+        when(snowClient.getAssignmentGroup("abcd"))
+                .thenReturn(AssignmentGroup.builder().sysId("abcd").name("MyGroup").build());
 
         CredentialsResponse resp = service.validateChangeAndGetCreds("MyGroup", "CHG1");
 
