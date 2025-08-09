@@ -1,70 +1,79 @@
 # Snow Broker API
 
-A Spring Boot port of the Node/Express ServiceNow (SNOW) broker, mirroring the API contract and behavior. It uses OpenFeign for SNOW calls, MapStruct for mapping, Lombok for models, a global exception handler, and WireMock for offline development.
+Spring Boot implementation of a ServiceNow (SNOW) broker, mirroring an existing Node/Express service.
 
-## Endpoints
+Technologies: Spring Boot, OpenFeign (OkHttp), MapStruct, Lombok, Spring Validation, WireMock, RestAssured, and Springdoc OpenAPI.
+
+## Contents
+- Overview
+- Prerequisites
+- Quick start
+- Configuration
+  - ServiceNow credentials
+  - Endpoints
+  - Proxy (single URL)
+  - Timeouts
+  - Profiles
+- Running
+- Testing
+- WireMock (offline development)
+- OpenAPI docs
+- Secrets
+
+## Overview
+This service validates and retrieves ServiceNow entities (change records, incidents, and assignment groups) and exposes REST endpoints:
+
 - `GET /change/{group}/{changeRecord}`
 - `GET /validate/change/{group}/{changeRecord}`
 - `GET /incident/{incident}`
 - `GET /validate/incident/{incident}`
 
-## Configuration
-Application properties are in `src/main/resources/application.properties`. Override via profiles.
+## Prerequisites
+- Java 17+
+- Maven 3.9+
 
-Required properties:
-- `snow.url` (e.g. `https://your-instance.service-now.com`)
+## Quick start
+```bash
+mvn clean verify
+mvn spring-boot:run
+```
+
+## Configuration
+Application properties live in `src/main/resources/application.properties`. Override via environment variables or Spring profiles as needed.
+
+### ServiceNow credentials
+- `snow.url` (e.g., `https://your-instance.service-now.com`)
 - `snow.client-id`
 - `snow.client-secret`
 - `snow.username`
 - `snow.password`
 
-SNOW endpoints (override if needed):
+### Endpoints (override if your instance differs)
 - `snow.endpoints.oauth-token=/oauth_token.do`
 - `snow.endpoints.change-request=/api/now/table/change_request`
 - `snow.endpoints.incident=/api/now/table/incident`
 - `snow.endpoints.assignment-group=/api/now/table/sys_user_group`
 
-Profiles:
-- Default: real SNOW URL from `snow.url`
-- `wiremock`: set `snow.url=http://localhost:8081` in `application-wiremock.properties`
-- `test`: used by integration tests (sets `snow.url` to WireMock dynamic port)
-
-## WireMock for Offline Development
-Root-level stubs for a standalone WireMock server live under the repository `wiremock/` directory as requested.
-
-To run a local WireMock for manual testing:
-
-```bash
-# 1) Download the standalone JAR (place it in the repo root)
-#   See: WireMock standalone JAR downloads
-# 2) Start WireMock on port 8089 and point it to the ./wiremock folder
-java -jar wiremock-standalone.jar --port 8089 --root-dir ./wiremock
-```
-
-Then point the app to WireMock:
+### Proxy (single URL)
+Proxy is optional. To enable it, set only this property; if absent or empty, no proxy is used.
 
 ```properties
-snow.url=http://localhost:8089
-spring.profiles.active=wiremock
+snow.proxy.url=http://user:pass@proxy.example.com:8080
 ```
 
-Directory layout expected by WireMock:
-```
-wiremock/
-  mappings/           # JSON stub mappings
-  __files/            # (optional) response bodies if using bodyFileName in mappings
-```
+Notes:
+- Username/password are optional; if present, they will be used for proxy authentication.
+- URL-encode special characters in credentials (e.g., `pass@word` → `pass%40word`).
 
-WireMock (JUnit) uses dynamic ports via `@AutoConfigureWireMock(port = 0)` and test JSON templates under `src/test/resources/wiremock` loaded by `SnowApiStub`.
+### Timeouts
+- `snow.timeout-ms=10000` (default 10s) applies to connect/read/write timeouts for outbound calls.
 
-## Building & Running
+### Profiles
+- Default: uses `snow.url` to call real SNOW.
+- `wiremock`: configure `snow.url=http://localhost:8081` in `application-wiremock.properties` and run WireMock locally.
+- `test`: used by integration tests; Feign base URL is set to a dynamic WireMock port.
 
-Build:
-```bash
-mvn clean verify
-```
-
-Run locally:
+## Running
 ```bash
 mvn spring-boot:run
 ```
@@ -74,17 +83,41 @@ Run with WireMock profile:
 mvn spring-boot:run -Dspring-boot.run.profiles=wiremock
 ```
 
-## Tests
-- Unit tests (Surefire): controllers, services, clients
-- Integration tests (Failsafe + RestAssured + WireMock): `com.example.snowbroker.it.*IT`
-- Karate parity tests (optional profile): compares Spring vs Express responses
+## Testing
+- Unit tests: controllers, services, clients
+- Integration tests: RestAssured + WireMock (`com.example.snowbroker.it.*IT`)
+- Karate parity tests (optional): compare responses with the original Express service
 
-Karate profile:
+Run Karate profile:
 ```bash
 mvn -Pkarate-test -Dspring.baseUrl=http://localhost:4000 -Dexpress.baseUrl=http://localhost:3000 test
 ```
 
+## WireMock (offline development)
+Root-level stubs are under the `wiremock/` directory.
+
+Run a local WireMock for manual testing:
+```bash
+cd wiremock
+java -jar wiremock-standalone-3.13.0.jar --port 8081
+```
+
+Point the app to WireMock via profile:
+```properties
+spring.profiles.active=wiremock
+```
+
+Directory layout expected by WireMock:
+```
+wiremock/
+  mappings/
+  __files/
+```
+
+JUnit tests use `@AutoConfigureWireMock(port = 0)` and templates under `src/test/resources/wiremock` loaded by `SnowApiStub`.
+
+## OpenAPI docs
+Springdoc UI is available when the app is running at `/swagger-ui.html`.
 
 ## Secrets
-
-Do not commit secrets. Use environment variables or externalised configuration to populate required properties at runtime.
+Do not commit secrets. Provide values via environment variables or externalized configuration at runtime.

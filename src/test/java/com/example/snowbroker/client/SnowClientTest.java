@@ -9,13 +9,13 @@ import com.example.snowbroker.model.snow.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -49,13 +49,13 @@ class SnowClientTest {
     void givenSnowChange_whenGetChangeRecord_shouldMap() {
         TokenResponse token = new TokenResponse();
         token.setAccessToken("t");
-        when(authClient.getToken(org.mockito.ArgumentMatchers.anyString())).thenReturn(token);
+        when(authClient.getToken(anyString())).thenReturn(token);
 
         SnowChangeRecord rec = new SnowChangeRecord();
         rec.setNumber("CHG1");
         SnowResult<SnowChangeRecord> res = new SnowResult<>();
         res.setResult(List.of(rec));
-        when(tableClient.getChangeRequest(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString())).thenReturn(res);
+        when(tableClient.getChangeRequest(anyString(), anyString(), anyString(), anyString())).thenReturn(res);
 
         ChangeRecord mapped = ChangeRecord.builder().number("CHG1").build();
         when(mapper.toChangeRecord(rec)).thenReturn(mapped);
@@ -69,13 +69,13 @@ class SnowClientTest {
     void givenSnowIncident_whenGetIncident_shouldMap() {
         TokenResponse token = new TokenResponse();
         token.setAccessToken("t");
-        when(authClient.getToken(org.mockito.ArgumentMatchers.anyString())).thenReturn(token);
+        when(authClient.getToken(anyString())).thenReturn(token);
 
         SnowIncident rec = new SnowIncident();
         rec.setNumber("INC1");
         SnowResult<SnowIncident> res = new SnowResult<>();
         res.setResult(List.of(rec));
-        when(tableClient.getIncident(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString())).thenReturn(res);
+        when(tableClient.getIncident(anyString(), anyString(), anyString(), anyString())).thenReturn(res);
 
         Incident mapped = Incident.builder().number("INC1").build();
         when(mapper.toIncident(rec)).thenReturn(mapped);
@@ -89,14 +89,14 @@ class SnowClientTest {
     void givenSnowGroup_whenGetAssignmentGroup_shouldMap() {
         TokenResponse token = new TokenResponse();
         token.setAccessToken("t");
-        when(authClient.getToken(org.mockito.ArgumentMatchers.anyString())).thenReturn(token);
+        when(authClient.getToken(anyString())).thenReturn(token);
 
         SnowAssignmentGroup rec = new SnowAssignmentGroup();
         rec.setSysId("a");
         rec.setName("G");
         SnowResult<SnowAssignmentGroup> res = new SnowResult<>();
         res.setResult(List.of(rec));
-        when(tableClient.getAssignmentGroup(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString())).thenReturn(res);
+        when(tableClient.getAssignmentGroup(anyString(), anyString(), anyString(), anyString())).thenReturn(res);
 
         AssignmentGroup mapped = AssignmentGroup.builder().sysId("a").name("G").build();
         when(mapper.toAssignmentGroup(rec)).thenReturn(mapped);

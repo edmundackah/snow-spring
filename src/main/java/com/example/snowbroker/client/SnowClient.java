@@ -2,17 +2,14 @@ package com.example.snowbroker.client;
 
 import com.example.snowbroker.config.AppProperties;
 import com.example.snowbroker.exception.SnowException;
+import com.example.snowbroker.mapper.SnowMapper;
 import com.example.snowbroker.model.AssignmentGroup;
 import com.example.snowbroker.model.ChangeRecord;
 import com.example.snowbroker.model.Incident;
-import com.example.snowbroker.mapper.SnowMapper;
-import com.example.snowbroker.model.snow.TokenResponse;
-import com.example.snowbroker.model.snow.SnowAssignmentGroup;
-import com.example.snowbroker.model.snow.SnowChangeRecord;
-import com.example.snowbroker.model.snow.SnowIncident;
-import com.example.snowbroker.model.snow.SnowResult;
+import com.example.snowbroker.model.snow.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -39,7 +36,7 @@ public class SnowClient {
         return res.getAccessToken();
     }
 
-    private String bearer() { return "Bearer " + getOauthToken(); }
+    private String bearer() { return StringUtils.join( "Bearer " , getOauthToken()); }
 
     public ChangeRecord getChangeRecord(String changeRecord) {
         SnowResult<SnowChangeRecord> res = snowTableClient.getChangeRequest(

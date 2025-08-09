@@ -1,5 +1,6 @@
 package com.example.snowbroker.client;
 
+import com.example.snowbroker.config.FeignClientConfig;
 import com.example.snowbroker.model.snow.SnowAssignmentGroup;
 import com.example.snowbroker.model.snow.SnowChangeRecord;
 import com.example.snowbroker.model.snow.SnowIncident;
@@ -10,7 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@FeignClient(name = "snowTableClient", url = "${snow.url}")
+@FeignClient(name = "snowTableClient", url = "${snow.url}", configuration = FeignClientConfig.class)
 public interface SnowTableClient {
 
     @GetMapping("${snow.endpoints.change-request:/api/now/table/change_request}")
@@ -37,5 +38,3 @@ public interface SnowTableClient {
             @RequestParam("sysparm_fields") String fields
     );
 }
-
-

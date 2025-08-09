@@ -7,8 +7,8 @@ import com.example.snowbroker.model.RefValue;
 import com.example.snowbroker.model.snow.SnowAssignmentGroup;
 import com.example.snowbroker.model.snow.SnowChangeRecord;
 import com.example.snowbroker.model.snow.SnowIncident;
-import org.mapstruct.Mapper;
 import org.mapstruct.Builder;
+import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring", builder = @Builder(disableBuilder = true))
 public interface SnowMapper {
